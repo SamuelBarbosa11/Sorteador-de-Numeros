@@ -10,11 +10,11 @@
     --ff-Roboto-Mono: "Roboto Mono", monospace;
     --ff-Roboto-Flex: "Roboto Flex", sans-serif;
 
-    --sora-lg: uppercase 800 4.5rem/1.3 var(--ff-Sora);
-    --sora-md: uppercase 800 2.5rem/1.3 var(--ff-Sora);
-    --sora-sm: uppercase 700 2rem/1.3 var(--ff-Sora);
+    --sora-lg: 800 4.5rem/1.3 var(--ff-Sora);
+    --sora-md: 800 2.5rem/1.3 var(--ff-Sora);
+    --sora-sm: 700 2rem/1.3 var(--ff-Sora);
 
-    --overline: uppercase 700 1rem/1.5 var(--ff-Roboto-Mono);
+    --overline: 700 1rem/1.5 var(--ff-Roboto-Mono);
 
     --pg-lg: 500 1rem/1.5 var(--ff-Roboto-Flex);
     --pg-md: 500 .875rem/1.5 var(--ff-Roboto-Flex);
@@ -51,4 +51,5 @@ body {
     height: 100vh;
     font: var(--pg-md);
     color: var(--content-primary);
+    background-color: var(--background-primary);
 }

@@ -1,1 +1,16 @@
 @import url(global.css);
+
+& .logo {
+    display: flex;
+    width: 10.75rem;
+    margin: 4.75rem 0 5.5625rem 7.5rem;
+    align-items: center;
+    gap: .75rem;
+
+    & h1 {
+        font: var(--sora-md);
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.04em;
+    }
+}
