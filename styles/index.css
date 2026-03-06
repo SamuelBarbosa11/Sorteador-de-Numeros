@@ -8,9 +8,238 @@
     gap: .75rem;
 
     & h1 {
-        font: var(--sora-md);
+        font: var(--display-md);
         font-size: 1.5rem;
         text-transform: uppercase;
         letter-spacing: -0.04em;
+    }
+}
+
+main {
+    display: grid;
+    grid-template-areas: 
+    "title sorteio"
+    "help sorteio";
+    width: 68.625rem;
+    margin-inline: auto;
+    column-gap: 6.75rem;
+}
+
+& .title {
+    grid-area: title;
+    width: 31.875rem;
+    margin-bottom: 2.375rem;
+
+    & h2 {
+        font: var(--overline);
+        text-transform: uppercase;
+        background: var(--gradient-content);
+        background-clip: text;
+        color: transparent;
+        margin-bottom: .75rem;
+    }
+
+    & h1 {
+        font: var(--display-lg);
+        text-transform: uppercase;
+    }
+}
+
+& .helps {
+    grid-area: help;
+    width: 24.125rem;
+
+    & .help {
+        display: flex;
+        margin-bottom: 2.25rem;
+        gap: .5rem;
+
+        & h3 {
+            font: var(--pg-md);
+            color: var(--content-brand);
+        }
+
+        & p {
+            font: var(--pg-sm);
+            color: var(--content-secondary);
+        }
+    }
+}
+
+& .sorteio {
+    grid-area: sorteio;
+    width: 30.125rem;
+    align-self: center;
+
+    & .tutorial {
+        margin-bottom: 2.5rem;
+
+        & h1 {
+            font: var(--lb-lg);
+            color: var(--content-primary);
+            text-transform: uppercase;
+            margin-bottom: 0.125rem;
+        }
+    
+        & p {
+            font: var(--pg-lg);
+            color: var(--content-secondary);
+        }
+    }
+
+
+    & .configs-sorteio {
+        display: flex;
+        gap: .75rem;
+        text-align: center;
+
+        & div {
+            width: 5.375rem;
+            
+            & label {
+                font: var(--lb-md);
+                color: var(--content-secondary);
+                text-transform: uppercase;
+                margin-bottom: .5rem;
+                transition: color 0.2s ease-in-out;
+            }
+
+            & .input-wrapper {
+                background: var(--gradient-border);
+                border-radius: .5rem;
+                padding: 1px;
+                opacity: 0;
+                transition: opacity 0.2s ease-in-out;
+
+                & input {
+                    font: var(--display-sm);
+                    color: var(--content-primary);
+                    padding-block: .25rem;
+                    border-radius: .5rem;
+                    z-index: 1;
+                    background-color: var(--background-primary);
+                    transition: background-color 0.2s ease-in-out;
+                }
+            }
+
+            &:hover {
+                & label {
+                    color: var(--content-brand);
+                }
+
+                & .input-wrapper {
+                    opacity: 1;
+                    & input {
+                        background-color: var(--background-tertiary);
+                    }
+                }
+            }
+        }
+
+    }
+
+    & form {
+        & .repeat {
+            display: flex;
+            gap: .5rem;
+            margin-block: 1.25rem 2.5rem;
+            height: 1.25rem;
+
+            & .switch {
+                width: 1.875rem;
+                height: 1.25rem;
+                position: relative;
+    
+                & input[type="checkbox"] {
+                    position: absolute;
+                    inset: 0;
+                    z-index: 1;
+                    &:checked + .slider::before {
+                        transform: translateX(0.625rem);
+                    }
+                }
+
+                & .slider {
+                    position: absolute;
+                    inset: 0;
+                    background: var(--content-secondary);
+                    border-radius: 1rem;
+                    display: flex;
+                    align-items: center;
+    
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        width: .875rem;
+                        height: .875rem;
+                        border-radius: 50%;
+                        background-color: var(--content-primary);
+                        margin-inline: .1875rem;
+                        transition: transform 0.5s cubic-bezier(.11,1.62,.65,.96);
+                    }
+                }
+
+                &:has(input[type="checkbox"]:checked) {
+                    & .slider {
+                        background: var(--gradient-background);
+                    }
+                }
+            }
+
+            & p {
+                font: .75rem/1.5 var(--ff-Inter);
+                color: var(--content-primary);
+            }
+        }
+
+        & button {
+            background-color: var(--background-tertiary);
+            border-radius: .5rem;
+            width: 100%;
+            padding-block: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            & div {
+                display: flex;
+                gap: .5rem;
+
+                & h1 {
+                    font: var(--lb-md);
+                    text-transform: uppercase;
+                    color: var(--content-primary);
+                }
+
+                & img {
+                    transition: transform 0.5s linear;
+                }
+            }
+
+            position: relative;
+            
+            &::before {
+                content: "";
+                position: absolute;
+
+                width: 0;
+                
+                background: var(--gradient-border);
+                border-radius: inherit;
+                transition: width 0.5s ease-in-out;
+                z-index: -1;
+            }
+
+            &:hover {
+                & div img {
+                    transform: translateX(10px);
+                }
+
+                &::before {
+                    width: calc(100% + 2px);
+                    height: calc(100% + 2px);
+                }
+            }
+        }
     }
 }

@@ -7,15 +7,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sorteador de Números</title>
+    <title>Sorteador de números</title>
     <link rel="stylesheet" href="styles/index.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 
 </head>
 <body>
@@ -35,42 +38,58 @@
                 <div class="person-icon-wrapper">
                     <img src="assets/person-icon.svg" alt="">
                 </div>
-                <h3>Como funciona o sorteador de números?</h3>
-                <p>O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.</p>
+                <div>
+                    <h3>Como funciona o sorteador de números?</h3>
+                    <p>O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.</p>
+                </div>
             </div>
 
             <div class="help">
                 <div class="person-icon-wrapper">
                     <img src="assets/person-icon.svg" alt="">
                 </div>
-                <h3>Posso escolher o intervalo dos números?</h3>
-                <p>Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.</p>
+                <div>
+                    <h3>Posso escolher o intervalo dos números?</h3>
+                    <p>Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.</p>
+                </div>
             </div>
         </div>
 
         <div class="sorteio">
-            <h1>Quero sortear:</h1>
-            <p>defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!</p>
+            <div class="tutorial">
+                <h1>Quero sortear:</h1>
+                <p>defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!</p>
+            </div>
+
             <div class="configs-sorteio">
                 <div>
-                    <h2>números</h2>
-                    <h1>2</h1>
+                    <label for="numeros">números</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="numeros" required>
+                    </div>
                 </div>
 
                 <div>
-                    <h2>de</h2>
-                    <h1>1</h1>
+                    <label for="minimo">de</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="minimo" required>
+                    </div>
                 </div>
 
                 <div>
-                    <h2>até</h2>
-                    <h1>100</h1>
+                    <label for="maximo">até</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="maximo" required>
+                    </div>
                 </div>
             </div>
 
             <form>
                 <div class="repeat">
-                    <input type="checkbox">
+                    <div class="switch">
+                        <input type="checkbox" id="check-box-repeat">
+                        <span class="slider"></span>
+                    </div>
                     <p>Não repetir número</p>
                 </div>
 
