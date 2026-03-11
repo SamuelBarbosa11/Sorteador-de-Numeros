@@ -7,7 +7,7 @@ let maxValue = 0;
 let repeatMode = false;
 let luckyRound = 1;
 
-// Presets de layout
+// =============== Presets de layout ===============
 function sorteioConfigLayout() {
     let modo = repeatMode ? "checked" : "";
     return `
@@ -89,6 +89,7 @@ function resultadoLayout() {
         </button>
     `;
 }
+// =================================================
 
 sorteio.addEventListener('click', function(event) {
     if (event.target && event.target.id === "sortear") {
@@ -113,6 +114,9 @@ sorteio.addEventListener('click', function(event) {
         } else if (maxValue <= minValue) {
             alert("O valor máximo deve ser maior que o valor mínimo");
             return;
+        } else if (repeatMode && qntNumbers > (maxValue - minValue + 1)) {
+            alert("Não há números suficientes no intervalo para não repetir.");
+            return;
         }
         
         // Transição de layout passo I.
@@ -135,11 +139,26 @@ function gerarSorteio() {
     sorteio.innerHTML = resultadoLayout();
     sorteio.classList.remove("hidden");
 
+    // Preparando sorteio
+    let numeros;
+
+    if (repeatMode) {
+        numeros = gerarNumerosSemRepetir(minValue, maxValue, qntNumbers);
+    }
+
     // Sorteando números...
     let i = 0;
     let sorteando = setInterval(() => {
+        let num;
+        if (repeatMode) {
+            num = numeros[i];
+        } else {
+            num = Math.floor(Math.random() * (maxValue - minValue + 1)) + minValue; // Fórmula para radomizar um número dentro de um intervalo
+        }
+
+        inserirNaLista(num);
+
         i++;
-        sortearNumero(minValue, maxValue);
         if(i >= qntNumbers) {
             clearInterval(sorteando);
             setTimeout(showButton, 200);
@@ -149,11 +168,31 @@ function gerarSorteio() {
     luckyRound++;
 }
 
-function sortearNumero(min, max) {
-    // Fórmula para sortear um número random com valores máximos e mínimos
-    let num = Math.floor(Math.random() * (max - min + 1)) + min;
+function shuffleArray(array) {
+    // Embaralha numeros dentro do array
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
 
-    inserirNaLista(num);
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+}
+
+function gerarNumerosSemRepetir(min, max, quantidade) {
+
+    const numeros = [];
+
+    // Coleta todos os números dentro do intervalo
+    for (let i = min; i <= max; i++) {
+        numeros.push(i);
+    }
+
+    // Embaralha os números coletados
+    shuffleArray(numeros);
+
+    // Retorna a quantidade de números desejável
+    return numeros.slice(0, quantidade);
 }
 
 function inserirNaLista(number) {
