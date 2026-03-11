@@ -16,6 +16,7 @@
     --display-sm: 700 2rem/1.3 var(--ff-Sora);
 
     --overline: 700 1rem/1.5 var(--ff-Roboto-Mono);
+    --lucky-number: 700 3rem/1.5 var(--ff-Roboto-Mono);
 
     --pg-lg: 500 1rem/1.5 var(--ff-Roboto-Flex);
     --pg-md: 500 .875rem/1.5 var(--ff-Roboto-Flex);
@@ -92,4 +93,13 @@ input[type=number] {
 button {
     all: unset;
     cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
 }

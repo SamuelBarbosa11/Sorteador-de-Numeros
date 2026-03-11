@@ -14,6 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorteador de números</title>
     <link rel="stylesheet" href="styles/index.css">
+    <link rel="icon" type="image/svg" href="assets/logo.svg">
 
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
@@ -65,42 +66,47 @@
                 <div>
                     <label for="numeros">números</label>
                     <div class="input-wrapper">
-                        <input type="number" id="numeros" required>
+                        <input type="number" 
+                        name="numeros" id="numeros" 
+                        value="2" min="1" max="1000" 
+                        required>
                     </div>
                 </div>
 
                 <div>
                     <label for="minimo">de</label>
                     <div class="input-wrapper">
-                        <input type="number" id="minimo" required>
+                        <input type="number" name="minimo" id="minimo" value="1" required>
                     </div>
                 </div>
 
                 <div>
                     <label for="maximo">até</label>
                     <div class="input-wrapper">
-                        <input type="number" id="maximo" required>
+                        <input type="number" name="maximo" id="maximo" value="100" required>
                     </div>
                 </div>
             </div>
 
-            <form>
-                <div class="repeat">
-                    <div class="switch">
-                        <input type="checkbox" id="check-box-repeat">
-                        <span class="slider"></span>
-                    </div>
-                    <p>Não repetir número</p>
+            <div class="repeat">
+                <div class="switch">
+                    <input type="checkbox" name="check-box-repeat" id="check-box-repeat">
+                    <span class="slider"></span>
                 </div>
+                <label for="check-box-repeat">Não repetir número</label>
+            </div>
 
-                <button>
-                    <div>
-                        <h1>Sortear</h1>
+            <button type="button" id="sortear">
+                <div>
+                    <h1>Sortear</h1>
+                    <div class="icon">
                         <img src="assets/arrow-right.svg" alt="">
                     </div>
-                </button>
-            </form>
+                </div>
+            </button>
         </div>
     </main>
+
+    <script src="scripts.js"></script>
 </body>
 </html>

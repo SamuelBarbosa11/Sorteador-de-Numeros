@@ -70,6 +70,7 @@ main {
     grid-area: sorteio;
     width: 30.125rem;
     align-self: center;
+    transition: opacity 0.2s linear;
 
     & .tutorial {
         margin-bottom: 2.5rem;
@@ -86,7 +87,6 @@ main {
             color: var(--content-secondary);
         }
     }
-
 
     & .configs-sorteio {
         display: flex;
@@ -105,10 +105,10 @@ main {
             }
 
             & .input-wrapper {
-                background: var(--gradient-border);
+                background: transparent;
                 border-radius: .5rem;
                 padding: 1px;
-                opacity: 0;
+                z-index: -1;
                 transition: opacity 0.2s ease-in-out;
 
                 & input {
@@ -116,7 +116,6 @@ main {
                     color: var(--content-primary);
                     padding-block: .25rem;
                     border-radius: .5rem;
-                    z-index: 1;
                     background-color: var(--background-primary);
                     transition: background-color 0.2s ease-in-out;
                 }
@@ -128,7 +127,7 @@ main {
                 }
 
                 & .input-wrapper {
-                    opacity: 1;
+                    background: var(--gradient-border);
                     & input {
                         background-color: var(--background-tertiary);
                     }
@@ -138,108 +137,203 @@ main {
 
     }
 
-    & form {
-        & .repeat {
-            display: flex;
-            gap: .5rem;
-            margin-block: 1.25rem 2.5rem;
+    & .repeat {
+        display: flex;
+        gap: .5rem;
+        margin-block: 1.25rem 2.5rem;
+        height: 1.25rem;
+
+        & .switch {
+            width: 1.875rem;
             height: 1.25rem;
+            position: relative;
 
-            & .switch {
-                width: 1.875rem;
-                height: 1.25rem;
-                position: relative;
-    
-                & input[type="checkbox"] {
-                    position: absolute;
-                    inset: 0;
-                    z-index: 1;
-                    &:checked + .slider::before {
-                        transform: translateX(0.625rem);
-                    }
-                }
-
-                & .slider {
-                    position: absolute;
-                    inset: 0;
-                    background: var(--content-secondary);
-                    border-radius: 1rem;
-                    display: flex;
-                    align-items: center;
-    
-                    &::before {
-                        content: "";
-                        position: absolute;
-                        width: .875rem;
-                        height: .875rem;
-                        border-radius: 50%;
-                        background-color: var(--content-primary);
-                        margin-inline: .1875rem;
-                        transition: transform 0.5s cubic-bezier(.11,1.62,.65,.96);
-                    }
-                }
-
-                &:has(input[type="checkbox"]:checked) {
-                    & .slider {
-                        background: var(--gradient-background);
-                    }
+            & input[type="checkbox"] {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                &:checked + .slider::before {
+                    transform: translateX(0.625rem);
                 }
             }
 
-            & p {
-                font: .75rem/1.5 var(--ff-Inter);
-                color: var(--content-primary);
+            & .slider {
+                position: absolute;
+                inset: 0;
+                background: var(--content-secondary);
+                border-radius: 1rem;
+                display: flex;
+                align-items: center;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    width: .875rem;
+                    height: .875rem;
+                    border-radius: 50%;
+                    background-color: var(--content-primary);
+                    margin-inline: .1875rem;
+                    transition: transform 0.5s cubic-bezier(.11,1.62,.65,.96);
+                }
+            }
+
+            &:has(input[type="checkbox"]:checked) {
+                & .slider {
+                    background: var(--gradient-background);
+                }
             }
         }
 
-        & button {
-            background-color: var(--background-tertiary);
-            border-radius: .5rem;
-            width: 100%;
-            padding-block: 1rem;
+        & label {
+            font: .75rem/1.5 var(--ff-Inter);
+            color: var(--content-primary);
+        }
+    }
+
+    & button {
+        background-color: var(--background-tertiary);
+        border-radius: .5rem;
+        width: 100%;
+        padding-block: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity .5s ease-in-out;
+
+        & div {
             display: flex;
+            gap: 1rem;
             justify-content: center;
             align-items: center;
 
-            & div {
-                display: flex;
-                gap: .5rem;
-
-                & h1 {
-                    font: var(--lb-md);
-                    text-transform: uppercase;
-                    color: var(--content-primary);
-                }
-
-                & img {
-                    transition: transform 0.5s linear;
-                }
+            & h1 {
+                font: var(--lb-md);
+                text-transform: uppercase;
+                color: var(--content-primary);
             }
 
             position: relative;
-            
-            &::before {
-                content: "";
+            & div.icon img {
                 position: absolute;
-
-                width: 0;
-                
-                background: var(--gradient-border);
-                border-radius: inherit;
-                transition: width 0.5s ease-in-out;
-                z-index: -1;
-            }
-
-            &:hover {
-                & div img {
-                    transform: translateX(10px);
-                }
-
-                &::before {
-                    width: calc(100% + 2px);
-                    height: calc(100% + 2px);
+                transition: transform 0.5s linear;
+                &[src="assets/reload-arrow-icon.svg"] {
+                    transition: transform 1s linear;
                 }
             }
         }
+
+        position: relative;
+        
+        &::before {
+            content: "";
+            position: absolute;
+
+            width: 0;
+            
+            background: var(--gradient-border);
+            border-radius: inherit;
+            transition: width 0.5s ease-in-out;
+            z-index: -1;
+        }
+
+        &:hover {
+            & div img[src="assets/arrow-right.svg"] {
+                transform: translateX(10px);
+            }
+
+            & div img[src="assets/reload-arrow-icon.svg"] {
+                transform: rotate(360deg);
+            }
+
+            &::before {
+                width: calc(100% + 2px);
+                height: calc(100% + 2px);
+            }
+        }
+    }
+
+    & ul.lista-numeros {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        min-height: 6.25rem;
+        max-height: 25rem;
+        overflow-y: scroll;
+        margin-bottom: 2.5rem;
+
+        & li.numero-sorteado {
+            font: var(--lucky-number);
+            color: transparent;
+            text-align: center;
+            width: 6.25rem;
+            height: 6.25rem;
+            border-radius: 1.75rem;
+
+            animation: showNumber 3s forwards;
+
+            position: relative;
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                width: inherit;
+                height: inherit;
+                border-radius: inherit;
+                top: -10%;
+                
+                z-index: -1;
+
+                animation: background-animation 3s forwards;
+            }
+        }
+        
+    }
+}
+
+@keyframes upContent {
+    50% {
+        transform: translateY(-1.5rem);
+    }
+    100% {
+        transform: translateY(-1.35rem);
+    }
+}
+
+@keyframes background-animation {
+    0% {
+        background-color: var(--content-brand);
+        transform: none;
+    }
+
+    33% {
+        transform: rotate(180deg);
+    }
+
+    80% {
+        background-color: var(--content-brand);
+    }
+
+    100% {
+        transform: rotate(180deg);
+        background-color: transparent;
+    }
+}
+
+@keyframes showNumber {
+    0% {
+        color: transparent;
+    }
+
+    50% {
+        color: var(--color-inverse);
+    }
+
+    80% {
+        color: var(--color-inverse);
+    }
+
+    100% {
+        color: var(--content-brand);
     }
 }
