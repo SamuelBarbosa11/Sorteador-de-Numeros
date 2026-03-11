@@ -62,38 +62,40 @@
                 <p>defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!</p>
             </div>
 
-            <div class="configs-sorteio">
-                <div>
-                    <label for="numeros">números</label>
-                    <div class="input-wrapper">
-                        <input type="number" 
-                        name="numeros" id="numeros" 
-                        value="2" min="1" max="1000" 
-                        required>
+            <div class="configs-sorteio-wrapper">
+                <div class="configs-sorteio">
+                    <div>
+                        <label for="numeros">números</label>
+                        <div class="input-wrapper">
+                            <input type="number" 
+                            name="numeros" id="numeros" 
+                            value="2" min="1" max="1000" 
+                            required>
+                        </div>
+                    </div>
+    
+                    <div>
+                        <label for="minimo">de</label>
+                        <div class="input-wrapper">
+                            <input type="number" name="minimo" id="minimo" value="1" required>
+                        </div>
+                    </div>
+    
+                    <div>
+                        <label for="maximo">até</label>
+                        <div class="input-wrapper">
+                            <input type="number" name="maximo" id="maximo" value="100" required>
+                        </div>
                     </div>
                 </div>
-
-                <div>
-                    <label for="minimo">de</label>
-                    <div class="input-wrapper">
-                        <input type="number" name="minimo" id="minimo" value="1" required>
+    
+                <div class="repeat">
+                    <div class="switch">
+                        <input type="checkbox" name="check-box-repeat" id="check-box-repeat">
+                        <span class="slider"></span>
                     </div>
+                    <label for="check-box-repeat">Não repetir número</label>
                 </div>
-
-                <div>
-                    <label for="maximo">até</label>
-                    <div class="input-wrapper">
-                        <input type="number" name="maximo" id="maximo" value="100" required>
-                    </div>
-                </div>
-            </div>
-
-            <div class="repeat">
-                <div class="switch">
-                    <input type="checkbox" name="check-box-repeat" id="check-box-repeat">
-                    <span class="slider"></span>
-                </div>
-                <label for="check-box-repeat">Não repetir número</label>
             </div>
 
             <button type="button" id="sortear">

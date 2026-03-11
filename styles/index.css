@@ -190,6 +190,47 @@ main {
         }
     }
 
+    & ul.lista-numeros {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem;
+        min-height: 7rem;
+        max-height: 30rem;
+        overflow-y: scroll;
+        scroll-behavior: smooth;
+        margin-bottom: 2.5rem;
+
+        & li.numero-sorteado {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font: var(--lucky-number);
+            color: transparent;
+
+            width: 6.25rem;
+            height: 6.25rem;
+            border-radius: 1.75rem;
+
+            animation: showNumber 3s forwards;
+
+            position: relative;
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                width: inherit;
+                height: inherit;
+                border-radius: inherit;
+                z-index: -1;
+
+                animation: background-animation 3s forwards;
+            }
+        }
+        
+    }
+
     & button {
         background-color: var(--background-tertiary);
         border-radius: .5rem;
@@ -251,44 +292,6 @@ main {
             }
         }
     }
-
-    & ul.lista-numeros {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: .5rem;
-        min-height: 6.25rem;
-        max-height: 25rem;
-        overflow-y: scroll;
-        margin-bottom: 2.5rem;
-
-        & li.numero-sorteado {
-            font: var(--lucky-number);
-            color: transparent;
-            text-align: center;
-            width: 6.25rem;
-            height: 6.25rem;
-            border-radius: 1.75rem;
-
-            animation: showNumber 3s forwards;
-
-            position: relative;
-            &::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                width: inherit;
-                height: inherit;
-                border-radius: inherit;
-                top: -10%;
-                
-                z-index: -1;
-
-                animation: background-animation 3s forwards;
-            }
-        }
-        
-    }
 }
 
 @keyframes upContent {
@@ -303,15 +306,22 @@ main {
 @keyframes background-animation {
     0% {
         background-color: var(--content-brand);
-        transform: none;
     }
 
     33% {
+        transform: none;
+    }
+
+    70% {
         transform: rotate(180deg);
     }
 
     80% {
         background-color: var(--content-brand);
+    }
+
+    95% {
+        background-color: transparent;
     }
 
     100% {
@@ -323,10 +333,31 @@ main {
 @keyframes showNumber {
     0% {
         color: transparent;
+        transform: scale(0);
+    }
+
+    20% {
+        transform: scale(1.05);
+    }
+
+    33% {
+        transform: scale(1);
+    }
+
+    40% {
+        color: transparent;
     }
 
     50% {
         color: var(--color-inverse);
+    }
+
+    66% {
+        transform: scale(1);
+    }
+
+    70% {
+        transform: scale(1.05);
     }
 
     80% {
@@ -335,5 +366,56 @@ main {
 
     100% {
         color: var(--content-brand);
+        transform: scale(1);
+    }
+}
+
+@media (width < 80em) {
+    & .logo {
+        margin: 2.75rem auto 2.875rem;
+    }
+
+    & main {
+        grid-template-areas: 
+        "title"
+        "sorteio"
+        "help";
+        width: 19.9375rem;
+        column-gap: 0;
+    }
+
+    & .title {
+        width: inherit;
+        margin-bottom: 2.625rem;
+
+        & h1 {
+            font: var(--display-md);
+        }
+
+        & h2 {
+            margin-bottom: .5rem;
+        }
+    }
+
+    & .sorteio {
+        width: inherit;
+        margin-bottom: 5rem;
+
+        & ul.lista-numeros {
+            flex-wrap: nowrap;
+            overflow-y: hidden;
+            overflow-x: scroll;
+            justify-content: flex-start;
+            padding-inline: .5rem;
+
+            & li {
+                flex: 0 0 auto;
+                isolation: isolate;
+            }
+        }
+    }
+
+    & .helps {
+        width: inherit;
     }
 }
