@@ -90,6 +90,8 @@ input[type=number] {
   appearance: textfield;
 }
 
+::-webkit-scrollbar { display: none; }
+
 button {
     all: unset;
     cursor: pointer;

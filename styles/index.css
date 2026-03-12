@@ -197,7 +197,8 @@ main {
         gap: .5rem;
         min-height: 7rem;
         max-height: 30rem;
-        overflow-y: scroll;
+        overflow-y: auto;
+        scrollbar-width: none;
         scroll-behavior: smooth;
         margin-bottom: 2.5rem;
 
